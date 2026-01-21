@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>דפי עבודה אינטראקטיביים - סמיכות ותואר</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #5E35B1;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+        
+        .teacher-info {
+            background: #E8F5E9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-right: 4px solid #4CAF50;
+        }
+        
+        .teacher-info strong {
+            color: #2E7D32;
+        }
+        
+        .games-grid {
+            display: grid;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .game-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .game-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .game-icon {
+            font-size: 3em;
+        }
+        
+        .game-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #1976D2;
+        }
+        
+        .game-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .game-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .feature-tag {
+            background: #E3F2FD;
+            color: #1565C0;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        
+        .play-button {
+            background: linear-gradient(135deg, #4CAF50 0%, #45A049 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1em;
+            display: inline-block;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .play-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+        
+        .card-riddles {
+            border-right: 5px solid #FF6B6B;
+        }
+        
+        .card-memory {
+            border-right: 5px solid #5E35B1;
+        }
+        
+        .card-xo {
+            border-right: 5px solid #1976D2;
+        }
+        
+        .footer {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .footer-title {
+            color: #1976D2;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .footer-text {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 600px) {
+            .header {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.5em;
+            }
+            
+            .game-card {
+                padding: 20px;
+            }
+            
+            .game-icon {
+                font-size: 2.5em;
+            }
+            
+            .game-title {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎮 דפי עבודה אינטראקטיביים</h1>
+            <div class="subtitle">סמיכות ושם עצם ותוארו - כיתה ז'</div>
+            <div class="teacher-info">
+                <strong>💡 למורה:</strong> בחרו משחק ולחצו על "שחק עכשיו"! כל המשחקים עובדים במחשב, טאבלט וטלפון.
+            </div>
+        </div>
+        
+        <div class="games-grid">
+            <!-- Game 1: Riddles -->
+            <a href="worksheet_2_mobile.html" class="game-card card-riddles">
+                <div class="game-header">
+                    <div class="game-icon">🎪</div>
+                    <div class="game-title">חידות הסמיכות</div>
+                </div>
+                <div class="game-description">
+                    פתרו 5 חידות מאתגרות! כל חידה מובילה לסמיכות אחרת. יש רמזים לכל חידה ובדיקה אוטומטית של התשובות.
+                </div>
+                <div class="game-features">
+                    <span class="feature-tag">⭐⭐ בינונית</span>
+                    <span class="feature-tag">5 חידות</span>
+                    <span class="feature-tag">💡 רמזים</span>
+                    <span class="feature-tag">✅ בדיקה אוטומטית</span>
+                </div>
+                <span class="play-button">שחק עכשיו 🎯</span>
+            </a>
+            
+            <!-- Game 2: Memory -->
+            <a href="worksheet_3_mobile.html" class="game-card card-memory">
+                <div class="game-header">
+                    <div class="game-icon">🎴</div>
+                    <div class="game-title">משחק הזיכרון</div>
+                </div>
+                <div class="game-description">
+                    מצאו את הזוגות! התאימו בין סמיכויות לאימוג'י שלהן. 16 קרטיסים, 8 זוגות, והרבה כיף!
+                </div>
+                <div class="game-features">
+                    <span class="feature-tag">⭐⭐ בינונית</span>
+                    <span class="feature-tag">8 זוגות</span>
+                    <span class="feature-tag">⏱️ טיימר</span>
+                    <span class="feature-tag">🏆 דירוג ביצועים</span>
+                </div>
+                <span class="play-button">שחק עכשיו 🎯</span>
+            </a>
+            
+            <!-- Game 3: X or O -->
+            <a href="worksheet_8_mobile.html" class="game-card card-xo">
+                <div class="game-header">
+                    <div class="game-icon">⭕</div>
+                    <div class="game-title">X או O?</div>
+                </div>
+                <div class="game-description">
+                    סמנו X ליד סמיכות ו-O ליד שם עצם + תואר. 20 פריטים לסיווג עם ציון וסטטיסטיקות בסיום!
+                </div>
+                <div class="game-features">
+                    <span class="feature-tag">⭐ קלה</span>
+                    <span class="feature-tag">20 פריטים</span>
+                    <span class="feature-tag">📊 סטטיסטיקות</span>
+                    <span class="feature-tag">💯 ציונים</span>
+                </div>
+                <span class="play-button">שחק עכשיו 🎯</span>
+            </a>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-title">📝 הוראות שימוש</div>
+            <div class="footer-text">
+                <p><strong>במחשב:</strong> לחצו על הכפתור "שחק עכשיו" ותתחילו לשחק!</p>
+                <p><strong>בטלפון/טאבלט:</strong> לחצו על המשחק והוא ייפתח באפליקציית הדפדפן.</p>
+                <p style="margin-top: 10px; color: #2E7D32;"><strong>💡 טיפ:</strong> כל המשחקים שומרים את ההתקדמות שלכם!</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

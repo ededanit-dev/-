@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>X או O - סמיכות ותואר</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 10px;
+            min-height: 100vh;
+            direction: rtl;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 15px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1976D2;
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+        
+        .difficulty {
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        
+        .instructions {
+            background: #F3E5F5;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            font-size: 0.85em;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: bold;
+        }
+        
+        .legend-x {
+            color: #FFC107;
+            font-size: 1.3em;
+        }
+        
+        .legend-o {
+            color: #2196F3;
+            font-size: 1.3em;
+        }
+        
+        .items-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .item {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .item.selected-x {
+            background: #FFF9C4;
+            border-color: #FFC107;
+        }
+        
+        .item.selected-o {
+            background: #E3F2FD;
+            border-color: #2196F3;
+        }
+        
+        .item.correct {
+            background: #C8E6C9;
+            border-color: #4CAF50;
+        }
+        
+        .item.wrong {
+            background: #FFCDD2;
+            border-color: #F44336;
+        }
+        
+        .choice {
+            font-size: 1.3em;
+            font-weight: bold;
+            min-width: 35px;
+            text-align: center;
+            color: #999;
+        }
+        
+        .item.selected-x .choice {
+            color: #FFC107;
+        }
+        
+        .item.selected-o .choice {
+            color: #2196F3;
+        }
+        
+        .item.correct .choice::after {
+            content: ' ✓';
+            color: #4CAF50;
+        }
+        
+        .item.wrong .choice::after {
+            content: ' ✗';
+            color: #F44336;
+        }
+        
+        .text {
+            flex: 1;
+            font-size: 1em;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 12px;
+            font-size: 1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+        }
+        
+        .check-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #45A049 100%);
+            color: white;
+        }
+        
+        .reset-btn {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            color: white;
+        }
+        
+        .results {
+            background: #E8F5E9;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+        }
+        
+        .results.show {
+            display: block;
+        }
+        
+        .score {
+            font-size: 2em;
+            color: #2E7D32;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .emoji {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        
+        .message {
+            font-size: 1.1em;
+            color: #1B5E20;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.75em;
+            margin-bottom: 5px;
+        }
+        
+        .stat-value {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2E7D32;
+        }
+        
+        @media (min-width: 600px) {
+            .container {
+                padding: 30px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .items-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>X או O? ⭕❌</h1>
+        <div class="difficulty">רמת קושי: ⭐ קלה</div>
+        
+        <div class="instructions">
+            <strong>הוראות:</strong> לחץ על כל פריט וסמן X אם זו סמיכות, או O אם זה שם עצם + תואר.
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <span class="legend-x">X</span>
+                <span>סמיכות</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-o">O</span>
+                <span>שם עצם + תואר</span>
+            </div>
+        </div>
+        
+        <div class="items-grid" id="items"></div>
+        
+        <div class="buttons">
+            <button class="check-btn" onclick="checkAnswers()">בדוק תשובות ✓</button>
+            <button class="reset-btn" onclick="resetQuiz()">התחל מחדש ↺</button>
+        </div>
+        
+        <div class="results" id="results">
+            <div class="emoji" id="emoji"></div>
+            <div class="score" id="score"></div>
+            <div class="message" id="message"></div>
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-label">נכונות</div>
+                    <div class="stat-value" id="correct">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">שגויות</div>
+                    <div class="stat-value" id="wrong" style="color: #D32F2F;">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">אחוזים</div>
+                    <div class="stat-value" id="percentage">0%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const items = [
+            { text: "בית גדול", answer: "O" },
+            { text: "בית ספר", answer: "X" },
+            { text: "ילד חכם", answer: "O" },
+            { text: "ילד שכונה", answer: "X" },
+            { text: "כוס מים", answer: "X" },
+            { text: "כוס גדולה", answer: "O" },
+            { text: "שולחן כתיבה", answer: "X" },
+            { text: "שולחן עגול", answer: "O" },
+            { text: "ספר לימוד", answer: "X" },
+            { text: "ספר מעניין", answer: "O" },
+            { text: "חדר שינה", answer: "X" },
+            { text: "חדר נקי", answer: "O" },
+            { text: "תיק גב", answer: "X" },
+            { text: "תיק כחול", answer: "O" },
+            { text: "משחק כדור", answer: "X" },
+            { text: "משחק מהנה", answer: "O" },
+            { text: "שיעור מתמטיקה", answer: "X" },
+            { text: "שיעור ארוך", answer: "O" },
+            { text: "בית חולים", answer: "X" },
+            { text: "בית יפה", answer: "O" }
+        ];
+        
+        let userAnswers = {};
+        
+        function renderItems() {
+            const container = document.getElementById('items');
+            container.innerHTML = '';
+            
+            items.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'item';
+                div.id = `item-${index}`;
+                div.innerHTML = `
+                    <div class="choice" id="choice-${index}">_</div>
+                    <div class="text">${index + 1}. ${item.text}</div>
+                `;
+                div.onclick = () => toggleAnswer(index);
+                container.appendChild(div);
+            });
+        }
+        
+        function toggleAnswer(index) {
+            const item = document.getElementById(`item-${index}`);
+            const choice = document.getElementById(`choice-${index}`);
+            
+            item.classList.remove('correct', 'wrong');
+            
+            if (!userAnswers[index]) {
+                userAnswers[index] = 'X';
+                item.classList.add('selected-x');
+                item.classList.remove('selected-o');
+                choice.textContent = 'X';
+            } else if (userAnswers[index] === 'X') {
+                userAnswers[index] = 'O';
+                item.classList.add('selected-o');
+                item.classList.remove('selected-x');
+                choice.textContent = 'O';
+            } else {
+                delete userAnswers[index];
+                item.classList.remove('selected-x', 'selected-o');
+                choice.textContent = '_';
+            }
+        }
+        
+        function checkAnswers() {
+            let correct = 0;
+            let wrong = 0;
+            
+            items.forEach((item, index) => {
+                const itemEl = document.getElementById(`item-${index}`);
+                const userAnswer = userAnswers[index];
+                
+                if (userAnswer === item.answer) {
+                    itemEl.classList.add('correct');
+                    itemEl.classList.remove('wrong');
+                    correct++;
+                } else if (userAnswer) {
+                    itemEl.classList.add('wrong');
+                    itemEl.classList.remove('correct');
+                    wrong++;
+                }
+            });
+            
+            const total = items.length;
+            const percentage = Math.round((correct / total) * 100);
+            
+            document.getElementById('correct').textContent = correct;
+            document.getElementById('wrong').textContent = wrong;
+            document.getElementById('percentage').textContent = percentage + '%';
+            document.getElementById('score').textContent = `${correct}/${total}`;
+            
+            let emoji, message;
+            if (percentage === 100) {
+                emoji = '🏆';
+                message = 'מושלם! אתה אלוף!';
+            } else if (percentage >= 90) {
+                emoji = '🌟';
+                message = 'מצוין מאוד!';
+            } else if (percentage >= 80) {
+                emoji = '😊';
+                message = 'טוב מאוד!';
+            } else if (percentage >= 70) {
+                emoji = '👍';
+                message = 'יפה!';
+            } else if (percentage >= 60) {
+                emoji = '💪';
+                message = 'תתרגל עוד!';
+            } else {
+                emoji = '📚';
+                message = 'צריך עוד תרגול!';
+            }
+            
+            document.getElementById('emoji').textContent = emoji;
+            document.getElementById('message').textContent = message;
+            document.getElementById('results').classList.add('show');
+            
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        function resetQuiz() {
+            userAnswers = {};
+            renderItems();
+            document.getElementById('results').classList.remove('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        renderItems();
+    </script>
+</body>
+</html>

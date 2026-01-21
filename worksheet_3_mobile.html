@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>משחק הזיכרון - סמיכות</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 10px;
+            min-height: 100vh;
+            direction: rtl;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 15px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #5E35B1;
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+        
+        .difficulty {
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        
+        .instructions {
+            background: #F3E5F5;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+        
+        .game-info {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .info-box {
+            flex: 1;
+            background: #E3F2FD;
+            padding: 10px 5px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #2196F3;
+        }
+        
+        .info-label {
+            font-size: 0.7em;
+            color: #1565C0;
+            margin-bottom: 3px;
+        }
+        
+        .info-value {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #0D47A1;
+        }
+        
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 15px;
+            perspective: 1000px;
+        }
+        
+        .card {
+            aspect-ratio: 1;
+            position: relative;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+        
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+        
+        .card.matched {
+            animation: pulse 0.6s;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .card-front {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 2em;
+        }
+        
+        .card-back {
+            background: #FFF9C4;
+            transform: rotateY(180deg);
+            border: 2px solid #FBC02D;
+            padding: 5px;
+            text-align: center;
+            font-size: 0.75em;
+            word-wrap: break-word;
+        }
+        
+        .card-back.emoji {
+            font-size: 2em;
+            background: #90CAF9;
+            border-color: #2196F3;
+        }
+        
+        .card.matched .card-back {
+            background: #C8E6C9;
+            border-color: #4CAF50;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 12px;
+            font-size: 1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+        }
+        
+        .start-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #45A049 100%);
+            color: white;
+        }
+        
+        .reset-btn {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            color: white;
+        }
+        
+        .results {
+            background: #E8F5E9;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+            margin-bottom: 15px;
+        }
+        
+        .results.show {
+            display: block;
+            animation: slideIn 0.5s;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .results .emoji {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        
+        .results .title {
+            font-size: 1.3em;
+            color: #2E7D32;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .results .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        .stat-label {
+            font-size: 0.75em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .stat-value {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2E7D32;
+        }
+        
+        .writing-section {
+            background: #FFF3E0;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .writing-section.show {
+            display: block;
+        }
+        
+        .writing-section h2 {
+            color: #E65100;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        
+        .writing-section p {
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        
+        .writing-input {
+            width: 100%;
+            padding: 10px;
+            font-size: 1em;
+            border: 2px solid #FF9800;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-family: Arial, sans-serif;
+            resize: vertical;
+            min-height: 50px;
+        }
+        
+        @media (min-width: 600px) {
+            .container {
+                padding: 30px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .game-board {
+                gap: 12px;
+            }
+            
+            .card-back {
+                font-size: 1em;
+            }
+            
+            .card-back.emoji {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>משחק הזיכרון 🎴</h1>
+        <div class="difficulty">מצא את הזוגות!</div>
+        
+        <div class="instructions">
+            <strong>הוראות:</strong> לחץ על שני כרטיסים בכל פעם. מצא את הזוגות המתאימים - כל סמיכות עם האימוג'י שלה!
+        </div>
+        
+        <div class="game-info">
+            <div class="info-box">
+                <div class="info-label">⏱️ זמן</div>
+                <div class="info-value" id="timer">00:00</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">🎯 מהלכים</div>
+                <div class="info-value" id="moves">0</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">✨ זוגות</div>
+                <div class="info-value" id="pairs">0/8</div>
+            </div>
+        </div>
+        
+        <div class="game-board" id="gameBoard"></div>
+        
+        <div class="buttons">
+            <button class="start-btn" onclick="startGame()">משחק חדש 🎮</button>
+            <button class="reset-btn" onclick="resetGame()">אפס ↺</button>
+        </div>
+        
+        <div class="results" id="results">
+            <div class="emoji">🏆</div>
+            <div class="title">כל הכבוד! סיימת!</div>
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-label">זמן</div>
+                    <div class="stat-value" id="finalTime">00:00</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">מהלכים</div>
+                    <div class="stat-value" id="finalMoves">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">ביצועים</div>
+                    <div class="stat-value" id="performance">⭐⭐⭐</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="writing-section" id="writingSection">
+            <h2>תרגיל כתיבה 📝</h2>
+            <p>בחר 3 סמיכויות וכתוב משפט:</p>
+            <div>
+                <strong>1.</strong>
+                <textarea class="writing-input" placeholder="המשפט שלי..."></textarea>
+            </div>
+            <div>
+                <strong>2.</strong>
+                <textarea class="writing-input" placeholder="המשפט שלי..."></textarea>
+            </div>
+            <div>
+                <strong>3.</strong>
+                <textarea class="writing-input" placeholder="המשפט שלי..."></textarea>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const pairs = [
+            { text: "בית ספר", emoji: "🏫" },
+            { text: "שולחן כתיבה", emoji: "🪑" },
+            { text: "תיק גב", emoji: "🎒" },
+            { text: "ספר לימוד", emoji: "📚" },
+            { text: "כוס מים", emoji: "💧" },
+            { text: "חדר שינה", emoji: "🛏️" },
+            { text: "משחק כדור", emoji: "⚽" },
+            { text: "בית חולים", emoji: "🏥" }
+        ];
+        
+        let cards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let moves = 0;
+        let timer = 0;
+        let timerInterval = null;
+        let gameStarted = false;
+        let canFlip = true;
+        
+        function createCards() {
+            cards = [];
+            pairs.forEach((pair, index) => {
+                cards.push({ id: `text-${index}`, type: 'text', content: pair.text, pairId: index });
+                cards.push({ id: `emoji-${index}`, type: 'emoji', content: pair.emoji, pairId: index });
+            });
+            cards = shuffleArray(cards);
+        }
+        
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+        
+        function renderCards() {
+            const board = document.getElementById('gameBoard');
+            board.innerHTML = '';
+            
+            cards.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'card';
+                cardElement.dataset.index = index;
+                
+                const front = document.createElement('div');
+                front.className = 'card-face card-front';
+                front.textContent = '?';
+                
+                const back = document.createElement('div');
+                back.className = `card-face card-back ${card.type === 'emoji' ? 'emoji' : ''}`;
+                back.textContent = card.content;
+                
+                cardElement.appendChild(front);
+                cardElement.appendChild(back);
+                
+                // Use touchstart for better mobile support
+                cardElement.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    flipCard(index);
+                });
+                
+                board.appendChild(cardElement);
+            });
+        }
+        
+        function flipCard(index) {
+            if (!canFlip) return;
+            
+            if (!gameStarted) {
+                startTimer();
+                gameStarted = true;
+            }
+            
+            const card = cards[index];
+            const cardElement = document.querySelector(`.card[data-index="${index}"]`);
+            
+            if (cardElement.classList.contains('flipped') || 
+                cardElement.classList.contains('matched') ||
+                flippedCards.length >= 2) {
+                return;
+            }
+            
+            cardElement.classList.add('flipped');
+            flippedCards.push({ index, card, element: cardElement });
+            
+            if (flippedCards.length === 2) {
+                canFlip = false;
+                moves++;
+                document.getElementById('moves').textContent = moves;
+                setTimeout(checkMatch, 800);
+            }
+        }
+        
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            
+            if (card1.card.pairId === card2.card.pairId) {
+                card1.element.classList.add('matched');
+                card2.element.classList.add('matched');
+                matchedPairs++;
+                document.getElementById('pairs').textContent = `${matchedPairs}/8`;
+                
+                if (matchedPairs === 8) {
+                    setTimeout(endGame, 500);
+                }
+            } else {
+                setTimeout(() => {
+                    card1.element.classList.remove('flipped');
+                    card2.element.classList.remove('flipped');
+                }, 500);
+            }
+            
+            flippedCards = [];
+            canFlip = true;
+        }
+        
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timer++;
+                const minutes = Math.floor(timer / 60);
+                const seconds = timer % 60;
+                document.getElementById('timer').textContent = 
+                    `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }, 1000);
+        }
+        
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+        
+        function startGame() {
+            resetGame();
+            createCards();
+            renderCards();
+        }
+        
+        function resetGame() {
+            stopTimer();
+            flippedCards = [];
+            matchedPairs = 0;
+            moves = 0;
+            timer = 0;
+            gameStarted = false;
+            canFlip = true;
+            
+            document.getElementById('timer').textContent = '00:00';
+            document.getElementById('moves').textContent = '0';
+            document.getElementById('pairs').textContent = '0/8';
+            document.getElementById('results').classList.remove('show');
+            document.getElementById('writingSection').classList.remove('show');
+        }
+        
+        function endGame() {
+            stopTimer();
+            
+            const minutes = Math.floor(timer / 60);
+            const seconds = timer % 60;
+            const timeString = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            
+            document.getElementById('finalTime').textContent = timeString;
+            document.getElementById('finalMoves').textContent = moves;
+            
+            let performance;
+            if (moves <= 12) performance = '⭐⭐⭐';
+            else if (moves <= 16) performance = '⭐⭐';
+            else if (moves <= 20) performance = '⭐';
+            else performance = '💪';
+            
+            document.getElementById('performance').textContent = performance;
+            document.getElementById('results').classList.add('show');
+            document.getElementById('writingSection').classList.add('show');
+        }
+        
+        // Start game on load
+        startGame();
+    </script>
+</body>
+</html>
